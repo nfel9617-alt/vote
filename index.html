@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة التصويت القيادي - نادي طموح</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; color: #1c1e21; padding: 20px 10px; margin: 0; }
+    .container { max-width: 680px; background: #ffffff; margin: auto; padding: 30px; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+    h2 { text-align: center; color: #0d47a1; margin-bottom: 6px; }
+    p.sub { text-align: center; color: #555; font-size: 14px; margin-bottom: 25px; }
+    .section { background: #f8f9fa; border: 1px solid #e9ecef; padding: 18px; border-radius: 10px; margin-bottom: 22px; }
+    h3 { margin-top: 0; color: #1565c0; font-size: 18px; }
+    label { font-weight: 600; display: block; margin-top: 12px; margin-bottom: 6px; font-size: 14px; }
+    input[type="text"], select { width: 100%; padding: 11px; border: 1px solid #ced4da; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+    .note-box { background: #fff8e1; border-right: 4px solid #ffb300; padding: 10px 14px; font-size: 13px; margin: 12px 0; border-radius: 6px; line-height: 1.6; color: #424242; }
+    .candidate-option { background: #fff; border: 1px solid #dee2e6; padding: 12px; border-radius: 8px; margin-top: 10px; cursor: pointer; display: flex; align-items: center; transition: 0.2s; }
+    .candidate-option:hover { background-color: #e3f2fd; border-color: #90caf9; }
+    .candidate-option input { margin-left: 12px; transform: scale(1.2); }
+    button { width: 100%; background: #0d47a1; color: #fff; padding: 15px; border: none; border-radius: 8px; font-size: 17px; font-weight: bold; cursor: pointer; margin-top: 20px; transition: 0.3s; }
+    button:hover { background: #1565c0; }
+    .status-badge { font-size: 11px; padding: 3px 7px; border-radius: 4px; color: #fff; font-weight: bold; }
+    .present { background: #2e7d32; } .absent { background: #c62828; } .nofile { background: #ef6c00; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>🗳️ منصة التصويت القيادي</h2>
+  <p class="sub">نادي طموح — الشفافية والقيادة بالأثر</p>
+  
+  <form id="voteForm">
+    
+    <!-- معلومات المصوت -->
+    <div class="section">
+      <h3>👤 بيانات المصوّت</h3>
+      <label>الاسم واللقب:</label>
+      <input type="text" name="voterName" required placeholder="أدخل اسمك الكامل">
+      
+      <label>الرتبة / الصفة التنظيمية:</label>
+      <select name="role" required>
+        <option value="member">عضو (وزن الصوت: 0.75)</option>
+        <option value="leader">مسؤول فرع (وزن الصوت: 1.00)</option>
+        <option value="central">عضو إدارة مركزية (وزن الصوت: 1.50)</option>
+        <option value="general">مسؤول عام / نائب (وزن الصوت: 2.00)</option>
+      </select>
+      
+      <label>هل حضرت اجتماع Google Meet اليوم؟</label>
+      <select name="attendedMeet" required>
+        <option value="Yes">نعم، حضرت اللقاء (احتساب وزن الصوت كاملاً)</option>
+        <option value="No">لا، لم أحضر (تلقائياً: تُقسم نقاط الصوت للنصف)</option>
+      </select>
+    </div>
+
+    <!-- 🎙️ فرع البودكاست -->
+    <div class="section">
+      <h3>🎙️ فرع البودكاست</h3>
+      <div class="note-box">
+        📌 <b>تقرير Google Meet:</b><br>
+        • <span class="status-badge absent">غائبة</span> <b>مطمط يارا مرام:</b> كانت غائبة عن الاجتماع.<br>
+        • <span class="status-badge present">حاضرة</span> <b>مزوار هداية الله:</b> كانت حاضرة وقدمت شرحاً كاملاً لخطتها.
+      </div>
+      <label class="candidate-option"><input type="radio" name="podcast" value="مطمط يارا مرام" required> مطمط يارا مرام (القائد السابق)</label>
+      <label class="candidate-option"><input type="radio" name="podcast" value="مزوار هداية الله"> مزوار هداية الله (المترشح المنافس)</label>
+    </div>
+
+    <!-- 🎬 فرع الميديا -->
+    <div class="section">
+      <h3>🎬 فرع الميديا</h3>
+      <div class="note-box">
+        📌 <b>تقرير Google Meet:</b><br>
+        • <span class="status-badge nofile">أرسلت خطة</span> <b>بريكي نور الهدى:</b> لم تحضر الاجتماع لكنها أرسلت خطة العمل.<br>
+        • <span class="status-badge absent">غائب</span> <b>بومسحل حسام:</b> لم يحضر الاجتماع.
+      </div>
+      <label class="candidate-option"><input type="radio" name="media" value="بريكي نور الهدى" required> بريكي نور الهدى (القائد السابق)</label>
+      <label class="candidate-option"><input type="radio" name="media" value="بومسحل حسام"> بومسحل حسام (المترشح المنافس)</label>
+    </div>
+
+    <!-- 🎨 فرع الديزاين -->
+    <div class="section">
+      <h3>🎨 فرع الديزاين</h3>
+      <div class="note-box">
+        📌 <b>تقرير Google Meet:</b><br>
+        • <span class="status-badge nofile">تنبيه</span> كلا الطرفين (حسام ونور اليقين) لم يشرحا خطة عملهما خلال اللقاء.
+      </div>
+      <label class="candidate-option"><input type="radio" name="design" value="بومسحل حسام" required> بومسحل حسام (القائد السابق)</label>
+      <label class="candidate-option"><input type="radio" name="design" value="عرال نور اليقين"> عرال نور اليقين (المترشح المنافس)</label>
+    </div>
+
+    <!-- 🤝 فرع المتطوعين -->
+    <div class="section">
+      <h3>🤝 فرع المتطوعين</h3>
+      <div class="note-box">
+        📌 <b>تقرير Google Meet:</b><br>
+        • <span class="status-badge present">حاضر</span> <b>حداق عبد السلام:</b> حضر وشرح خطة العمل.<br>
+        • <span class="status-badge absent">غائبة</span> <b>دريدي وسام:</b> لم تظهر في الاجتماع.
+      </div>
+      <label class="candidate-option"><input type="radio" name="volunteers" value="حداق عبد السلام" required> حداق عبد السلام (القائد السابق)</label>
+      <label class="candidate-option"><input type="radio" name="volunteers" value="دريدي وسام"> دريدي وسام (المترشح المنافس)</label>
+    </div>
+
+    <!-- 🗣️ فرع التعليق الصوتي -->
+    <div class="section">
+      <h3>🗣️ فرع التعليق الصوتي</h3>
+      <div class="note-box">
+        📌 <b>تقرير Google Meet:</b><br>
+        • <span class="status-badge present">حاضرين</span> كلا الطرفين (تسنيم وخالد) حضرا وقدم كلاهما شرحاً لمنهاجه وخطة عمله.
+      </div>
+      <label class="candidate-option"><input type="radio" name="voiceover" value="تسنيم جابو عبد اللّٰه" required> تسنيم جابو عبد اللّٰه (القائد السابق)</label>
+      <label class="candidate-option"><input type="radio" name="voiceover" value="عمراوي عبد الرحمن خالد"> عمراوي عبد الرحمن خالد (المترشح المنافس)</label>
+    </div>
+
+    <!-- 💻 فرع التقني -->
+    <div class="section">
+      <h3>💻 فرع التقني</h3>
+      <div class="note-box">
+        📌 <b>تقرير Google Meet:</b><br>
+        • <span class="status-badge absent">غائبين</span> كلا الطرفين (صهيب وحميس) لم يحضرا اجتماع Google Meet.
+      </div>
+      <label class="candidate-option"><input type="radio" name="tech" value="مريان صهيب" required> مريان صهيب (القائد السابق)</label>
+      <label class="candidate-option"><input type="radio" name="tech" value="وهاب حميس"> وهاب حميس (المترشح المنافس)</label>
+    </div>
+
+    <button type="submit" id="subBtn">تأكيد وإرسال التصويت 🚀</button>
+  </form>
+</div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyT_2F_sgpbNHqqhXAVAMBobKE7lyRP8OyDQ8uJxVTYlb6H1PZIflbC_FmieSHQv3mo/exec";
+
+  document.getElementById('voteForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    var btn = document.getElementById('subBtn');
+    btn.disabled = true;
+    btn.innerText = "جاري إرسال صوتك إلى الشيت...";
+
+    var formData = {
+      voterName: this.voterName.value,
+      role: this.role.value,
+      attendedMeet: this.attendedMeet.value,
+      podcast: this.podcast.value,
+      media: this.media.value,
+      design: this.design.value,
+      volunteers: this.volunteers.value,
+      voiceover: this.voiceover.value,
+      tech: this.tech.value
+    };
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(formData)
+    })
+    .then(response => {
+      alert("✅ تم تسجيل تصويتك بنجاح وبشكل سري وآمن!");
+      document.getElementById('voteForm').reset();
+      btn.disabled = false;
+      btn.innerText = "تأكيد وإرسال التصويت 🚀";
+    })
+    .catch(error => {
+      alert("❌ حدث خطأ أثناء إرسال التصويت، يرجى المحاولة مرة أخرى.");
+      btn.disabled = false;
+      btn.innerText = "تأكيد وإرسال التصويت 🚀";
+    });
+  });
+</script>
+
+</body>
+</html>
